@@ -2,6 +2,7 @@
 name: commit
 description: Commit the current changes with a short message describing what the code now does.
 argument-hint: "[push]"
+model: claude-opus-5-5
 disable-model-invocation: true
 allowed-tools: Bash(git status *), Bash(git diff *), Bash(git log *), Bash(git add *), Bash(git commit *)
 ---
@@ -22,6 +23,17 @@ Commit the current work in this repository.
    - Examples: `Add context-grounded question answering`, `Load leave policy from PDF`, `Fix typo in responses API call`
 5. Commit directly on the current branch without asking for confirmation.
 6. Push only if the arguments below include `push`. Never force-push.
-7. Reply with the commit message and the files included.
+7. Finish with this summary, using real values from the git output. Repeat it for each commit:
+
+   ```
+   Commit:  <short hash>
+   Message: <subject line>
+   Files:   <files included>
+   Branch:  <branch>
+   Pushed:  <yes, to remote/branch | no | failed: reason>
+   Model:   claude-opus-5-5
+   ```
+
+   Below it, mention any changes left uncommitted.
 
 Arguments: $ARGUMENTS
